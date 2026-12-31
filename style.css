@@ -1,0 +1,130 @@
+@font-face {
+  font-family: "0xProto";
+  src: url("fonts/0xProto-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "0xProto";
+  src: url("fonts/0xProto-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "0xProto";
+  src: url("fonts/0xProto-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --line: 2rem;          /* ruled line spacing; all vertical sizes follow it */
+  --size: 1.05rem;       /* body text size */
+  /* Where the text baseline falls inside a line. 0.365 comes from the font's
+     metrics, (ascent - descent) / 2, so change it if you change the font. */
+  --k: 0.35;
+  --baseline: calc(var(--line) / 2 + var(--size) * var(--k));
+  --margin: 4.5rem;      /* position of the red margin line */
+  --paper: #fdfcf7;
+  --ink: #2b2b33;
+  --rule: #c9dbe8;
+  --red: #e59a9a;
+  --desk: #d8d3c8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--desk);
+  color: var(--ink);
+  font: var(--size)/var(--line) "0xProto", monospace;
+}
+
+/* the sheet of paper */
+main {
+  max-width: 44rem;
+  min-height: calc(100vh - 2 * var(--line));
+  margin: var(--line) auto;
+  padding: calc(2 * var(--line)) 2rem var(--line) calc(var(--margin) + 1.25rem);
+  background:
+    /* red margin line */
+    linear-gradient(90deg,
+      transparent var(--margin),
+      var(--red) var(--margin) calc(var(--margin) + 2px),
+      transparent calc(var(--margin) + 2px)),
+    /* blue ruled lines */
+    repeating-linear-gradient(
+      transparent 0 var(--baseline),
+      var(--rule) var(--baseline) calc(var(--baseline) + 1px),
+      transparent calc(var(--baseline) + 1px) var(--line)),
+    var(--paper);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.15);
+}
+
+/* bigger text has a lower baseline, so nudge headings back onto the rule */
+h1, h2 {
+  font-weight: normal;
+  position: relative;
+}
+
+h1 {
+  --h: 2rem;
+  font-size: var(--h);
+  line-height: calc(2 * var(--line));
+  top: calc(var(--line) / 2 + (var(--size) - var(--h)) * var(--k));
+}
+
+h2 {
+  --h: 1.35rem;
+  font-size: var(--h);
+  line-height: var(--line);
+  top: calc((var(--size) - var(--h)) * var(--k));
+}
+
+h1, h2, p, ul {
+  margin-bottom: var(--line);
+}
+
+ul {
+  list-style: "– ";
+  padding-left: 1rem;
+}
+
+pre {
+  margin-bottom: var(--line);
+  padding: 0 1ch;
+  overflow-x: auto;
+  background: rgb(0 0 0 / 0.06);
+}
+
+pre, code {
+  font: inherit;
+}
+
+a {
+  color: #2d5a9e;
+}
+
+/* small screens: full-width paper, narrower margin */
+@media (max-width: 40rem) {
+  :root { --margin: 2rem; }
+  main {
+    margin: 0 auto;
+    min-height: 100vh;
+    padding-right: 1rem;
+  }
+}
+
+/* keep the subtitle right under the title */
+h1:has(+ .subtitle) {
+  margin-bottom: 0;
+}
